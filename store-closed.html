@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#FF9644">
+    <meta name="color-scheme" content="light">
+
+    <meta name="description"
+        content="Dika Snack sedang tutup. Cek jadwal buka dan hitung mundur sampai Dika Snack kembali buka.">
+
+    <title>Dika Snack — Toko Sedang Tutup</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/mascot.css">
+    <script src="assets/js/mascot.js"></script>
+
+    <style>
+        :root {
+            --orange: #ff9644;
+            --orange-dark: #ef7620;
+            --orange-light: #fff0e2;
+            --cream: #fffaf5;
+
+            --green: #20a464;
+            --green-light: #e9f9f0;
+
+            --red: #ef5350;
+
+            --text: #242424;
+            --muted: #777;
+            --border: rgba(0, 0, 0, 0.07);
+
+            --shadow:
+                0 25px 70px rgba(103, 53, 16, 0.12);
+
+            --radius-xl: 34px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+
+            font-family: "Inter", sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(circle at 10% 10%,
+                    rgba(255, 150, 68, 0.13),
+                    transparent 30%),
+                radial-gradient(circle at 90% 80%,
+                    rgba(255, 205, 151, 0.18),
+                    transparent 32%),
+                var(--cream);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px 18px;
+        }
+
+        button,
+        a {
+            font-family: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.35;
+            animation: blobFloat 15s ease-in-out infinite alternate;
+        }
+
+        .blob.one {
+            width: 280px;
+            height: 280px;
+            top: -100px;
+            left: -80px;
+            background: #ffd3ad;
+        }
+
+        .blob.two {
+            width: 340px;
+            height: 340px;
+            right: -130px;
+            bottom: -130px;
+            background: #ffe5c9;
+            animation-delay: -5s;
+        }
+
+        .blob.three {
+            width: 150px;
+            height: 150px;
+            top: 40%;
+            right: 10%;
+            background: #fff0dc;
+            animation-delay: -9s;
+        }
+
+        @keyframes blobFloat {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate3d(30px, -25px, 0) scale(1.08);
+            }
+
+            100% {
+                transform: translate3d(-25px, 25px, 0) scale(0.95);
+            }
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .page {
+            width: 100%;
+            max-width: 1120px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+
+            width: 100%;
+
+            padding: 42px;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-xl);
+
+            background: rgba(255, 255, 255, 0.88);
+
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+
+            box-shadow: var(--shadow);
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(1deg);
+            }
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: -0.4px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 2px;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            color: var(--muted);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 10px 14px;
+
+            border-radius: 999px;
+
+            background: #fff3e9;
+            color: var(--orange-dark);
+
+            font-size: 12px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            position: relative;
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+            background: var(--orange-dark);
+        }
+
+        .status-dot::after {
+            content: "";
+
+            position: absolute;
+            inset: -5px;
+
+            border-radius: inherit;
+
+            border: 1px solid rgba(239, 118, 32, 0.4);
+
+            animation: pulse 1.7s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.7);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 12px;
+
+            margin-bottom: 16px;
+
+            border-radius: 999px;
+
+            background: var(--orange-light);
+            color: var(--orange-dark);
+
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            margin-bottom: 15px;
+
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.03;
+            letter-spacing: -2.5px;
+
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero-description {
+            max-width: 500px;
+
+            color: var(--muted);
+
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .next-opening {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+
+            margin-top: 25px;
+            padding: 15px 17px;
+
+            border: 1px solid rgba(255, 150, 68, 0.12);
+            border-radius: 16px;
+
+            background: #fff8f1;
+        }
+
+        .next-opening-icon {
+            flex: 0 0 auto;
+
+            width: 38px;
+            height: 38px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 12px;
+
+            background: #fff;
+            color: var(--orange);
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .next-opening strong {
+            display: block;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            color: var(--orange-dark);
+        }
+
+        .next-opening p {
+            margin-top: 3px;
+
+            font-size: 13px;
+            line-height: 1.5;
+
+            color: var(--muted);
+        }
+
+        /* =========================
+           COUNTDOWN
+        ========================= */
+
+        .countdown-card {
+            position: relative;
+
+            padding: 30px;
+
+            border-radius: 26px;
+
+            background:
+                linear-gradient(145deg,
+                    #fffaf5,
+                    #ffffff);
+
+            border: 1px solid rgba(255, 150, 68, 0.12);
+
+            box-shadow:
+                0 18px 50px rgba(103, 53, 16, 0.08);
+        }
+
+        .countdown-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .countdown-title strong {
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .wib {
+            padding: 6px 9px;
+
+            border-radius: 8px;
+
+            background: #f5f5f5;
+
+            font-size: 10px;
+            font-weight: 800;
+            color: #777;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .time-box {
+            position: relative;
+            overflow: hidden;
+
+            min-width: 0;
+
+            padding: 18px 10px;
+
+            border-radius: 18px;
+
+            background: #fff;
+
+            border: 1px solid rgba(0, 0, 0, 0.06);
+
+            text-align: center;
+        }
+
+        .time-number {
+            position: relative;
+            display: block;
+
+            font-size: clamp(31px, 5vw, 48px);
+            line-height: 1;
+
+            font-weight: 900;
+            letter-spacing: -2px;
+
+            color: var(--text);
+
+            transition:
+                transform 0.25s ease,
+                opacity 0.25s ease;
+        }
+
+        .time-number.flip {
+            animation: digitFlip 0.38s ease;
+        }
+
+        @keyframes digitFlip {
+            0% {
+                transform: translateY(0) rotateX(0);
+                opacity: 1;
+            }
+
+            45% {
+                transform: translateY(-9px) rotateX(75deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0) rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        .time-label {
+            display: block;
+
+            margin-top: 8px;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* =========================
+           PROGRESS
+        ========================= */
+
+        .progress-area {
+            margin-top: 22px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+
+            margin-bottom: 8px;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            color: #999;
+        }
+
+        .progress-track {
+            position: relative;
+
+            width: 100%;
+            height: 7px;
+
+            overflow: hidden;
+
+            border-radius: 999px;
+
+            background: #f0eee9;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(90deg,
+                    #ffb26e,
+                    #ff7d22);
+
+            transition: width 1s linear;
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+            display: flex;
+            gap: 10px;
+
+            margin-top: 22px;
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 50px;
+
+            padding: 0 19px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            border-radius: 15px;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .btn-primary {
+            flex: 1;
+
+            color: #fff;
+
+            background: var(--orange);
+
+            box-shadow:
+                0 10px 25px rgba(255, 150, 68, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(255, 150, 68, 0.32);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: #eeeeee;
+        }
+
+        .ripple {
+            position: absolute;
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.65);
+
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(30);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           SCHEDULE
+        ========================= */
+
+        .schedule {
+            margin-top: 38px;
+
+            padding-top: 30px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .section-heading strong {
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .section-heading span {
+            font-size: 10px;
+            font-weight: 700;
+            color: #aaa;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .day {
+            padding: 13px 6px;
+
+            border-radius: 13px;
+
+            background: #fafafa;
+
+            border: 1px solid transparent;
+
+            text-align: center;
+        }
+
+        .day.active {
+            background: var(--orange-light);
+            border-color: rgba(255, 150, 68, 0.18);
+        }
+
+        .day.closed {
+            opacity: 0.55;
+        }
+
+        .day-name {
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            color: #999;
+        }
+
+        .day-time {
+            display: block;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            color: #555;
+        }
+
+        .day.active .day-time {
+            color: var(--orange-dark);
+        }
+
+        /* =========================
+           REMINDER
+        ========================= */
+
+        .reminder {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            margin-top: 22px;
+            padding: 15px 17px;
+
+            border-radius: 17px;
+
+            background: var(--green-light);
+            border: 1px solid rgba(32, 164, 100, 0.1);
+        }
+
+        .reminder-text {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .reminder-icon {
+            width: 35px;
+            height: 35px;
+
+            flex: 0 0 auto;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 10px;
+
+            background: #fff;
+            color: var(--green);
+        }
+
+        .reminder-text strong {
+            display: block;
+
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .reminder-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            font-size: 9px;
+            color: #7b8d83;
+        }
+
+        .reminder-btn {
+            flex: 0 0 auto;
+
+            padding: 9px 12px;
+
+            border-radius: 10px;
+
+            background: #fff;
+            color: var(--green);
+
+            font-size: 10px;
+            font-weight: 900;
+
+            transition: 0.25s ease;
+        }
+
+        .reminder-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(32, 164, 100, 0.1);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 20px;
+
+            color: #aaa;
+
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .footer i {
+            margin-right: 5px;
+        }
+
+        /* =========================
+           OPEN OVERLAY
+        ========================= */
+
+        .open-overlay {
+            position: fixed;
+            inset: 0;
+
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                radial-gradient(circle at center,
+                    rgba(232, 255, 242, 0.98),
+                    rgba(245, 255, 249, 0.98));
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition:
+                opacity 0.45s ease,
+                visibility 0.45s ease;
+        }
+
+        .open-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .open-content {
+            width: 100%;
+            max-width: 500px;
+
+            text-align: center;
+
+            transform: translateY(25px) scale(0.96);
+
+            transition:
+                transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .open-overlay.show .open-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .open-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 24px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #e7f9ef;
+            color: var(--green);
+
+            font-size: 34px;
+
+            box-shadow:
+                0 0 0 12px rgba(32, 164, 100, 0.06),
+                0 15px 40px rgba(32, 164, 100, 0.12);
+
+            animation: openIcon 1.3s ease-in-out infinite alternate;
+        }
+
+        @keyframes openIcon {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.06);
+            }
+        }
+
+        .open-countdown {
+            margin-bottom: 15px;
+
+            font-size: 62px;
+            line-height: 1;
+
+            font-weight: 900;
+            letter-spacing: -4px;
+
+            color: var(--green);
+        }
+
+        .open-content h2 {
+            margin-bottom: 10px;
+
+            font-size: clamp(28px, 6vw, 45px);
+            line-height: 1.05;
+
+            font-weight: 900;
+            letter-spacing: -2px;
+
+            color: #1e3428;
+        }
+
+        .open-content p {
+            margin-bottom: 25px;
+
+            color: #728078;
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .open-shop-btn {
+            min-width: 200px;
+
+            padding: 15px 22px;
+
+            border-radius: 15px;
+
+            background: var(--green);
+            color: #fff;
+
+            font-size: 12px;
+            font-weight: 900;
+
+            box-shadow:
+                0 12px 30px rgba(32, 164, 100, 0.2);
+
+            transition: 0.25s ease;
+        }
+
+        .open-shop-btn:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 17px 35px rgba(32, 164, 100, 0.28);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+            .card {
+                padding: 28px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-content {
+                max-width: none;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 14px;
+                align-items: flex-start;
+            }
+
+            .page {
+                margin: 8px 0;
+            }
+
+            .card {
+                padding: 22px 17px;
+                border-radius: 25px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                margin-bottom: 28px;
+            }
+
+            .status-badge {
+                padding: 8px 10px;
+                font-size: 9px;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-text strong {
+                font-size: 14px;
+            }
+
+            .brand-text span {
+                font-size: 9px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+                letter-spacing: -1.8px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .countdown-card {
+                padding: 20px 14px;
+                border-radius: 21px;
+            }
+
+            .time-box {
+                padding: 16px 7px;
+            }
+
+            .time-number {
+                font-size: 32px;
+            }
+
+            .time-label {
+                font-size: 8px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .schedule {
+                margin-top: 30px;
+                padding-top: 25px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reminder {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .reminder-btn {
+                width: 100%;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            .open-countdown {
+                font-size: 52px;
+            }
+        }
+
+        /* =========================
+           ACCESSIBILITY
+        ========================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background" aria-hidden="true">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+        <div class="blob three"></div>
+    </div>
+
+    <main class="page">
+
+        <section class="card">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="brand">
+                    <img src="assets/img/logo-removebg-preview.png" alt="Dika Snack" class="brand-logo">
+
+                    <div class="brand-text">
+                        <strong>Dika Snack</strong>
+                        <span>Cemilan enak, pesan jadi gampang.</span>
+                    </div>
+                </div>
+
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="statusBadgeText">
+                        Toko Sedang Tutup
+                    </span>
+                </div>
+
+            </header>
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-store"></i>
+                        Smart Store Status
+                    </div>
+
+                    <h1>
+                        Sebentar ya,<br>
+                        <span>Dika Snack</span> sedang tutup.
+                    </h1>
+
+                    <p class="hero-description">
+                        Kami sedang tidak menerima pesanan untuk sementara.
+                        Jangan khawatir, toko akan kembali buka sesuai jadwal.
+                        Sambil menunggu, kamu bisa cek waktu buka berikutnya.
+                    </p>
+
+                    <div class="next-opening">
+
+                        <div class="next-opening-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div>
+                            <strong>SMART NEXT OPENING</strong>
+
+                            <p id="nextOpeningText">
+                                Menghitung jadwal buka berikutnya...
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- COUNTDOWN -->
+                <div class="countdown-card">
+
+                    <div class="countdown-title">
+
+                        <strong id="countdownTitle">
+                            Dika Snack buka dalam
+                        </strong>
+
+                        <span class="wib">
+                            WIB
+                        </span>
+
+                    </div>
+
+                    <div class="countdown" aria-live="polite" aria-atomic="true">
+
+                        <div class="time-box">
+                            <span class="time-number" id="storeClosedHours">
+                                00
+                            </span>
+
+                            <span class="time-label">
+                                Jam
+                            </span>
+                        </div>
+
+                        <div class="time-box">
+                            <span class="time-number" id="storeClosedMinutes">
+                                00
+                            </span>
+
+                            <span class="time-label">
+                                Menit
+                            </span>
+                        </div>
+
+                        <div class="time-box">
+                            <span class="time-number" id="storeClosedSeconds">
+                                00
+                            </span>
+
+                            <span class="time-label">
+                                Detik
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-header">
+                            <span id="progressStart">
+                                Sekarang
+                            </span>
+
+                            <span id="progressEnd">
+                                Pembukaan berikutnya
+                            </span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar" id="countdownProgress"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button type="button" class="btn btn-primary" id="retryButton">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Coba Lagi
+                        </button>
+
+                        <a href="index.html" class="btn btn-secondary">
+                            <i class="fa-solid fa-house"></i>
+                            Beranda
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SCHEDULE -->
+            <section class="schedule">
+
+                <div class="section-heading">
+                    <strong>Jadwal Operasional</strong>
+
+                    <span>
+                        Waktu Indonesia Barat
+                    </span>
+                </div>
+
+                <div class="schedule-grid">
+
+                    <div class="day" data-day="1">
+                        <span class="day-name">SEN</span>
+                        <span class="day-time">08–18</span>
+                    </div>
+
+                    <div class="day" data-day="2">
+                        <span class="day-name">SEL</span>
+                        <span class="day-time">08–18</span>
+                    </div>
+
+                    <div class="day" data-day="3">
+                        <span class="day-name">RAB</span>
+                        <span class="day-time">08–18</span>
+                    </div>
+
+                    <div class="day" data-day="4">
+                        <span class="day-name">KAM</span>
+                        <span class="day-time">08–18</span>
+                    </div>
+
+                    <div class="day" data-day="5">
+                        <span class="day-name">JUM</span>
+                        <span class="day-time">08–18</span>
+                    </div>
+
+                    <div class="day" data-day="6">
+                        <span class="day-name">SAB</span>
+                        <span class="day-time">07–15</span>
+                    </div>
+
+                    <div class="day closed" data-day="0">
+                        <span class="day-name">MIN</span>
+                        <span class="day-time">LIBUR</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- REMINDER -->
+            <section class="reminder">
+
+                <div class="reminder-text">
+
+                    <div class="reminder-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <strong>
+                            Mau diingatkan saat toko buka?
+                        </strong>
+
+                        <span id="reminderStatus">
+                            Aktifkan notifikasi browser jika tersedia.
+                        </span>
+                    </div>
+
+                </div>
+
+                <button type="button" class="reminder-btn" id="reminderButton">
+                    Ingatkan Saya
+                </button>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Sistem status toko aktif
+                </span>
+
+                <span id="currentWib">
+                    Memuat waktu WIB...
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <!-- OPEN TRANSITION -->
+    <div class="open-overlay" id="openOverlay" aria-hidden="true">
+
+        <div class="open-content">
+
+            <div class="open-icon">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+            <div class="open-countdown" id="openCountdown">
+                03
+            </div>
+
+            <h2>
+                Dika Snack<br>
+                sudah buka!
+            </h2>
+
+            <p>
+                Toko sudah kembali online dan siap menerima pesanan kamu.
+            </p>
+
+            <button type="button" class="open-shop-btn" id="openShopButton">
+                <i class="fa-solid fa-bag-shopping"></i>
+                &nbsp; Mulai Belanja
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/store-hours.js"></script>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const api = window.DikaStoreHours;
+
+            if (!api) {
+                console.error(
+                    "DikaStoreHours tidak ditemukan."
+                );
+                return;
+            }
+
+            const $ = (selector) =>
+                document.querySelector(selector);
+
+            const hoursEl =
+                $("#storeClosedHours");
+
+            const minutesEl =
+                $("#storeClosedMinutes");
+
+            const secondsEl =
+                $("#storeClosedSeconds");
+
+            const progressEl =
+                $("#countdownProgress");
+
+            const nextOpeningEl =
+                $("#nextOpeningText");
+
+            const statusBadgeText =
+                $("#statusBadgeText");
+
+            const countdownTitle =
+                $("#countdownTitle");
+
+            const currentWib =
+                $("#currentWib");
+
+            const progressStart =
+                $("#progressStart");
+
+            const progressEnd =
+                $("#progressEnd");
+
+            const retryButton =
+                $("#retryButton");
+
+            const reminderButton =
+                $("#reminderButton");
+
+            const reminderStatus =
+                $("#reminderStatus");
+
+            const openOverlay =
+                $("#openOverlay");
+
+            const openCountdown =
+                $("#openCountdown");
+
+            const openShopButton =
+                $("#openShopButton");
+
+            let lastValues = {
+                hours: null,
+                minutes: null,
+                seconds: null
+            };
+
+            let transitionStarted = false;
+            let redirecting = false;
+
+            /* =========================
+               HELPERS
+            ========================= */
+
+            function pad(value) {
+                return String(value).padStart(2, "0");
+            }
+
+            function animateDigit(element, value, oldValue) {
+                if (!element) return;
+
+                const next = pad(value);
+
+                if (next === oldValue) {
+                    element.textContent = next;
+                    return;
+                }
+
+                element.classList.remove("flip");
+
+                void element.offsetWidth;
+
+                element.textContent = next;
+
+                element.classList.add("flip");
+            }
+
+            function formatCurrentWib() {
+                const now = new Date();
+
+                return new Intl.DateTimeFormat(
+                    "id-ID",
+                    {
+                        timeZone: "Asia/Jakarta",
+                        weekday: "long",
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: false
+                    }
+                ).format(now);
+            }
+
+            /* =========================
+               SCHEDULE ACTIVE DAY
+            ========================= */
+
+            function updateActiveDay() {
+                const parts =
+                    api.getJakartaParts();
+
+                document
+                    .querySelectorAll(".day")
+                    .forEach((element) => {
+                        element.classList.toggle(
+                            "active",
+                            Number(
+                                element.dataset.day
+                            ) === parts.weekday
+                        );
+                    });
+            }
+
+            /* =========================
+               STATUS
+            ========================= */
+
+            function updateStatus(state) {
+                if (!state) return;
+
+                if (state.isOpen) {
+                    statusBadgeText.textContent =
+                        "Toko Sedang Buka";
+
+                    countdownTitle.textContent =
+                        "Dika Snack sedang buka";
+
+                    return;
+                }
+
+                statusBadgeText.textContent =
+                    state.statusLabel ||
+                    "Toko Sedang Tutup";
+
+                countdownTitle.textContent =
+                    "Dika Snack buka dalam";
+            }
+
+            /* =========================
+               NEXT OPENING
+            ========================= */
+
+            /* =========================
+   SMART NEXT OPENING
+========================= */
+
+            /* =========================
+   SMART NEXT OPENING
+========================= */
+
+            function updateNextOpening(state) {
+                if (!nextOpeningEl) return;
+
+                if (!state) {
+                    nextOpeningEl.textContent =
+                        "Sedang memuat jadwal buka...";
+                    return;
+                }
+
+                if (state.isOpen) {
+                    nextOpeningEl.textContent =
+                        "Dika Snack sedang buka dan siap menerima pesanan.";
+                    return;
+                }
+
+                /*
+                 * Gunakan label yang sudah dihitung
+                 * oleh store-hours.js
+                 */
+                if (
+                    typeof state.nextOpeningLabel === "string" &&
+                    state.nextOpeningLabel.trim() !== ""
+                ) {
+                    nextOpeningEl.textContent =
+                        state.nextOpeningLabel;
+
+                    return;
+                }
+
+                /*
+                 * Fallback langsung dari Date
+                 * jika label tidak tersedia.
+                 */
+                if (state.nextOpening instanceof Date) {
+
+                    const next = state.nextOpening;
+
+                    const formatted =
+                        new Intl.DateTimeFormat(
+                            "id-ID",
+                            {
+                                timeZone: "Asia/Jakarta",
+                                weekday: "long",
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                hour12: false
+                            }
+                        ).format(next);
+
+                    nextOpeningEl.textContent =
+                        `${formatted} WIB`;
+
+                    return;
+                }
+
+                nextOpeningEl.textContent =
+                    "Jadwal buka berikutnya belum tersedia.";
+            }
+
+            /* =========================
+               COUNTDOWN
+            ========================= */
+
+            function updateCountdown(state) {
+                if (!state || state.isOpen) {
+                    animateDigit(
+                        hoursEl,
+                        0,
+                        lastValues.hours
+                    );
+
+                    animateDigit(
+                        minutesEl,
+                        0,
+                        lastValues.minutes
+                    );
+
+                    animateDigit(
+                        secondsEl,
+                        0,
+                        lastValues.seconds
+                    );
+
+                    return;
+                }
+
+                const countdown =
+                    state.countdown;
+
+                const hours =
+                    countdown.hours;
+
+                const minutes =
+                    countdown.minutes;
+
+                const seconds =
+                    countdown.seconds;
+
+                animateDigit(
+                    hoursEl,
+                    hours,
+                    lastValues.hours
+                );
+
+                animateDigit(
+                    minutesEl,
+                    minutes,
+                    lastValues.minutes
+                );
+
+                animateDigit(
+                    secondsEl,
+                    seconds,
+                    lastValues.seconds
+                );
+
+                lastValues = {
+                    hours: pad(hours),
+                    minutes: pad(minutes),
+                    seconds: pad(seconds)
+                };
+
+                /* Progress */
+
+                const progress =
+                    Math.max(
+                        0,
+                        Math.min(
+                            100,
+                            Number(
+                                state.progress || 0
+                            )
+                        )
+                    );
+
+                progressEl.style.width =
+                    `${progress}%`;
+
+                progressStart.textContent =
+                    state.progressStart ||
+                    "Sekarang";
+
+                progressEnd.textContent =
+                    state.progressEnd ||
+                    "Pembukaan berikutnya";
+            }
+
+            /* =========================
+               OPEN TRANSITION
+            ========================= */
+
+            function startOpenTransition() {
+                if (transitionStarted) return;
+
+                transitionStarted = true;
+
+                openOverlay.classList.add("show");
+
+                openOverlay.setAttribute(
+                    "aria-hidden",
+                    "false"
+                );
+
+                document.body.style.overflow =
+                    "hidden";
+
+                let count = 3;
+
+                openCountdown.textContent =
+                    "03";
+
+                const interval =
+                    setInterval(() => {
+
+                        count--;
+
+                        openCountdown.textContent =
+                            pad(Math.max(count, 0));
+
+                        openCountdown.animate(
+                            [
+                                {
+                                    transform:
+                                        "translateY(8px) scale(.92)",
+                                    opacity: 0
+                                },
+                                {
+                                    transform:
+                                        "translateY(0) scale(1)",
+                                    opacity: 1
+                                }
+                            ],
+                            {
+                                duration: 300,
+                                easing:
+                                    "cubic-bezier(.2,.8,.2,1)"
+                            }
+                        );
+
+                        if (count <= 0) {
+                            clearInterval(interval);
+
+                            showStoreReady();
+                        }
+
+                    }, 1000);
+            }
+
+            function showStoreReady() {
+                openCountdown.textContent =
+                    "00";
+
+                openCountdown.style.display =
+                    "none";
+
+                const icon =
+                    document.querySelector(
+                        ".open-icon"
+                    );
+
+                if (icon) {
+                    icon.innerHTML =
+                        '<i class="fa-solid fa-circle-check"></i>';
+                }
+
+                const title =
+                    document.querySelector(
+                        ".open-content h2"
+                    );
+
+                if (title) {
+                    title.innerHTML =
+                        "DIKA SNACK<br>SUDAH BUKA!";
+
+                    title.style.color =
+                        "#20a464";
+                }
+
+                const description =
+                    document.querySelector(
+                        ".open-content p"
+                    );
+
+                if (description) {
+                    description.textContent =
+                        "Toko sudah online. Yuk, mulai pilih camilan favoritmu!";
+                }
+
+                setTimeout(() => {
+                    if (!redirecting) {
+                        redirecting = true;
+
+                        window.location.href =
+                            api.config.homePage;
+                    }
+                }, 1800);
+            }
+
+            /* =========================
+               UPDATE
+            ========================= */
+
+            function update() {
+                const state =
+                    api.getStoreState();
+
+                if (!state) return;
+
+                updateStatus(state);
+                updateNextOpening(state);
+                updateCountdown(state);
+                updateActiveDay();
+
+                currentWib.textContent =
+                    formatCurrentWib();
+
+                if (state.isOpen) {
+                    startOpenTransition();
+                }
+            }
+
+            /* =========================
+               RETRY
+            ========================= */
+
+            retryButton.addEventListener(
+                "click",
+                (event) => {
+
+                    createRipple(
+                        event,
+                        retryButton
+                    );
+
+                    setTimeout(() => {
+                        const state =
+                            api.getStoreState();
+
+                        if (state.isOpen) {
+                            startOpenTransition();
+                        } else {
+                            update();
+
+                            retryButton.animate(
+                                [
+                                    {
+                                        transform:
+                                            "rotate(0deg)"
+                                    },
+                                    {
+                                        transform:
+                                            "rotate(360deg)"
+                                    }
+                                ],
+                                {
+                                    duration: 500,
+                                    easing: "ease"
+                                }
+                            );
+                        }
+                    }, 120);
+                }
+            );
+
+            /* =========================
+               RIPPLE
+            ========================= */
+
+            function createRipple(
+                event,
+                button
+            ) {
+                const rect =
+                    button.getBoundingClientRect();
+
+                const ripple =
+                    document.createElement("span");
+
+                ripple.className =
+                    "ripple";
+
+                ripple.style.left =
+                    `${event.clientX - rect.left}px`;
+
+                ripple.style.top =
+                    `${event.clientY - rect.top}px`;
+
+                button.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 650);
+            }
+
+            document
+                .querySelectorAll(".btn, .reminder-btn, .open-shop-btn")
+                .forEach((button) => {
+
+                    button.addEventListener(
+                        "click",
+                        (event) => {
+                            createRipple(
+                                event,
+                                button
+                            );
+                        }
+                    );
+
+                });
+
+            /* =========================
+               REMINDER
+            ========================= */
+
+            function updateReminderUI() {
+                const enabled =
+                    localStorage.getItem(
+                        "dikaSnackStoreReminder"
+                    ) === "1";
+
+                if (enabled) {
+                    reminderButton.textContent =
+                        "Aktif";
+
+                    reminderStatus.textContent =
+                        "Preferensi pengingat tersimpan di perangkat ini.";
+                } else {
+                    reminderButton.textContent =
+                        "Ingatkan Saya";
+
+                    reminderStatus.textContent =
+                        "Aktifkan notifikasi browser jika tersedia.";
+                }
+            }
+
+            reminderButton.addEventListener(
+                "click",
+                async () => {
+
+                    if (
+                        !("Notification" in window)
+                    ) {
+                        reminderStatus.textContent =
+                            "Browser ini tidak mendukung notifikasi.";
+                        return;
+                    }
+
+                    try {
+                        const permission =
+                            await Notification.requestPermission();
+
+                        if (
+                            permission === "granted"
+                        ) {
+                            localStorage.setItem(
+                                "dikaSnackStoreReminder",
+                                "1"
+                            );
+
+                            reminderButton.textContent =
+                                "Aktif";
+
+                            reminderStatus.textContent =
+                                "Notifikasi browser diizinkan.";
+                        } else {
+                            reminderStatus.textContent =
+                                "Izin notifikasi belum diberikan.";
+                        }
+
+                    } catch (error) {
+                        console.error(error);
+
+                        reminderStatus.textContent =
+                            "Notifikasi tidak dapat diaktifkan.";
+                    }
+                }
+            );
+
+            /* =========================
+               START
+            ========================= */
+
+            update();
+            updateReminderUI();
+
+            setInterval(
+                update,
+                api.config.checkInterval
+            );
+
+            document.addEventListener(
+                "visibilitychange",
+                () => {
+                    if (
+                        document.visibilityState ===
+                        "visible"
+                    ) {
+                        update();
+                    }
+                }
+            );
+
+            window.addEventListener(
+                "pageshow",
+                update
+            );
+
+            /* =========================
+               OPEN BUTTON
+            ========================= */
+
+            openShopButton.addEventListener(
+                "click",
+                () => {
+
+                    if (redirecting) return;
+
+                    redirecting = true;
+
+                    window.location.href =
+                        api.config.homePage;
+                }
+            );
+
+        })();
+    </script>
+
+</body>
+
+</html>

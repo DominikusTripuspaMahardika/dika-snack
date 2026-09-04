@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Daftar produk Dika Snack." />
+    <title>Produk — Dika Snack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/mascot.css">
+  <script src="assets/js/mascot.js"></script>
+    <script src="assets/js/store-hours.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Dika Snack">
+            <span class="brand-mark"><img src="assets/img/logo-removebg-preview.png" alt="Dika Snack"></span><span>Dika
+                Snack</span>
+        </a>
+        <button class="menu-toggle" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links">
+            <a class="active" href="products.html">Produk</a><a href="cart.html">Keranjang <span class="cart-badge"
+                    data-cart-count>0</span></a><a href="faq.html">FAQ</a>
+            <a href="riwayat.html">Riwayat</a><a href="contact.html">Kontak</a>
+        </nav>
+    </header>
+    <main class="container page">
+        <section class="page-title">
+            <span class="eyebrow">KATALOG</span>
+            <h1>Temukan camilan favoritmu.</h1>
+            <p>
+                Pilih produk untuk melihat detail rasa, harga, dan jumlah yang
+                tersedia.
+            </p>
+        </section>
+        <section class="section">
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+    <div class="sticky-cta"><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i><span>Keranjang</span><b
+                data-cart-total>Rp0</b></a></div>
+    <button id="backTop" class="back-top" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <footer class="footer">
+        <span>© <span id="currentYear"></span> Dika Snack</span>
+        <span>Semoga camilanmu bikin hari makin seru!</span>
+        <span class="social">
+            <a href="https://wa.me/6285706800428" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/laskarkristus_dika" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </span>
+    </footer>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

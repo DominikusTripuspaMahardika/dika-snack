@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Kontak dan lokasi Dika Snack.">
+    <title>Kontak — Dika Snack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/mascot.css">
+  <script src="assets/js/mascot.js"></script>
+    <script src="assets/js/store-hours.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Dika Snack">
+            <span class="brand-mark"><img src="assets/img/logo-removebg-preview.png" alt="Dika Snack"></span><span>Dika
+                Snack</span>
+        </a><button class="menu-toggle" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+        <nav class="nav-links"><a href="index.html">Katalog</a><a href="cart.html">Keranjang <span class="cart-badge"
+                    data-cart-count>0</span></a><a href="faq.html">FAQ</a>
+            <a href="riwayat.html">Riwayat</a><a class="active" href="contact.html">Kontak</a>
+        </nav>
+    </header>
+    <main class="container page">
+        <section class="page-title"><span class="eyebrow">HUBUNGI KAMI</span>
+            <h1>Siap bantu pesananmu.</h1>
+            <p>Untuk ketersediaan, varian, pengambilan, atau pertanyaan lain, hubungi Dika Snack.</p>
+        </section>
+        <div class="contact-grid">
+            <div class="info-card">
+                <i class="fa-brands fa-whatsapp icon-xl"></i>
+                <h2>WhatsApp</h2>
+                <p>Yuk, ngobrol langsung dengan Dika Snack dan tanyakan apa saja yang kamu butuhkan.</p>
+                <a class="btn btn-primary" href="https://wa.me/6285706800428">Chat Sekarang</a>
+            </div>
+            <div class="map-card"><iframe title="Peta lokasi Dika Snack"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1975.492952866!2d112.60644725508448!3d-8.000389716539758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7882b26ea25dab%3A0xeb1abebe6e7e06e3!2sGg.%20Dr.%20Soetomo%20No.45%2C%20Bandungrejosari%2C%20Kec.%20Sukun%2C%20Kota%20Malang%2C%20Jawa%20Timur%2065148!5e0!3m2!1sid!2sid!4v1787563972478!5m2!1sid!2sid"
+                    loading="lazy"></iframe>
+            </div>
+        </div>
+        <!-- ================================
+      PO / REQUEST JAJANAN
+    ================================ -->
+
+        <section class="container section dika-po-section" id="po-jajanan">
+
+            <div class="dika-po-card">
+
+                <div class="dika-po-content">
+
+                    <span class="eyebrow">BELUM MENEMUKAN YANG DICARI?</span>
+
+                    <h2>
+                        Punya Jajanan<br>
+                        <span>yang Ingin Kamu PO?</span>
+                    </h2>
+
+                    <p>
+                        Kalau jajanan atau snack yang kamu cari belum tersedia
+                        di katalog, kamu tetap bisa request atau PO langsung.
+                        Kasih tahu kami jajanan yang kamu inginkan, nanti kami
+                        bantu cek ketersediaannya. 😊
+                    </p>
+
+                    <div class="dika-po-actions">
+
+                        <button type="button" class="btn btn-primary" id="dikaPOOpen">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            Request / PO Jajanan
+                        </button>
+
+                        <span class="dika-po-response">
+                            <i class="fa-solid fa-bolt"></i>
+                            Langsung via WhatsApp
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dika-po-visual" aria-hidden="true">
+
+                    <div class="dika-po-visual-circle">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                    </div>
+
+                    <div class="dika-po-floating dika-po-floating-one">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <div class="dika-po-floating dika-po-floating-two">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+    <div class="sticky-cta"><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i><span>Keranjang</span><b
+                data-cart-total>Rp0</b></a></div>
+    <button id="backTop" class="back-top" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <footer class="footer">
+        <span>© <span id="currentYear"></span> Dika Snack</span>
+        <span>Semoga camilanmu bikin hari makin seru!</span>
+        <span class="social">
+            <a href="https://wa.me/6285706800428" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/laskarkristus_dika" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </span>
+    </footer>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

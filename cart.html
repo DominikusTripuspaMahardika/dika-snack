@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Keranjang dan ringkasan pesanan Dika Snack." />
+  <title>Keranjang — Dika Snack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/css/mascot.css">
+  <script src="assets/js/mascot.js"></script>
+  <script src="assets/js/store-hours.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Dika Snack">
+      <span class="brand-mark"><img src="assets/img/logo-removebg-preview.png" alt="Dika Snack" /></span><span>Dika
+        Snack</span> </a><button class="menu-toggle" aria-label="Buka menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav class="nav-links">
+      <a href="index.html">Katalog</a><a class="active" href="cart.html">Keranjang <span class="cart-badge"
+          data-cart-count>0</span></a><a href="faq.html">FAQ</a> <a href="riwayat.html">Riwayat</a><a
+        href="contact.html">Kontak</a>
+    </nav>
+  </header>
+  <main class="container page">
+    <section class="page-title">
+      <span class="eyebrow">PESANAN</span>
+      <h1>Keranjang Belanjaan</h1>
+      <p>
+        Yuk, cek lagi camilan pilihanmu, mulai dari varian, jumlah, sampai
+        totalnya sebelum pesan lewat WhatsApp.
+      </p>
+    </section>
+    <div id="cartPage" class="cart-layout"></div>
+  </main>
+  <main class="container">
+    <section id="snackPackageBuilder" class="snack-package-builder" aria-labelledby="snackPackageTitle">
+
+      <!-- Header fitur -->
+      <div class="snack-package-header">
+
+        <div class="snack-package-icon">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+
+        <div class="snack-package-heading">
+
+          <span class="snack-package-eyebrow">
+            FITUR PAKET NGEMIL
+          </span>
+
+          <h2 id="snackPackageTitle">
+            Bikin Paket Ngemilku
+          </h2>
+
+          <p>
+            Atur budget, pilih mood, dan biarkan Dika Snack
+            membuatkan kombinasi camilan yang pas buat kamu.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+         FORM PAKET
+    ========================================= -->
+      <div class="snack-package-form">
+
+        <!-- Budget -->
+        <div class="snack-package-field">
+
+          <label for="snackPackageBudget">
+            <i class="fa-solid fa-wallet"></i>
+            Budget
+          </label>
+
+          <div class="snack-package-budget-input">
+
+            <span>
+              Rp
+            </span>
+
+            <input type="number" id="snackPackageBudget" min="5000" step="1000" inputmode="numeric" placeholder="25000"
+              aria-describedby="snackPackageBudgetHint">
+
+          </div>
+
+          <small id="snackPackageBudgetHint">
+            Masukkan budget maksimal yang ingin kamu gunakan.
+          </small>
+
+        </div>
+
+
+        <!-- Mood -->
+        <div class="snack-package-field">
+
+          <label>
+            <i class="fa-solid fa-face-smile"></i>
+            Mood
+          </label>
+
+          <div class="snack-package-mood-options" role="radiogroup" aria-label="Pilih mood ngemil">
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackageMood" value="pedas">
+
+              <span>
+                <strong>🌶️</strong>
+                <small>Pedas</small>
+              </span>
+
+            </label>
+
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackageMood" value="gurih">
+
+              <span>
+                <strong>🧂</strong>
+                <small>Gurih</small>
+              </span>
+
+            </label>
+
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackageMood" value="manis">
+
+              <span>
+                <strong>🍬</strong>
+                <small>Manis</small>
+              </span>
+
+            </label>
+
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackageMood" value="random" checked>
+
+              <span>
+                <strong>🎲</strong>
+                <small>Random</small>
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- Jumlah orang -->
+        <div class="snack-package-field">
+
+          <label>
+            <i class="fa-solid fa-users"></i>
+            Jumlah orang
+          </label>
+
+          <div class="snack-package-people-options" role="radiogroup" aria-label="Pilih jumlah orang">
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackagePeople" value="1" checked>
+
+              <span>
+                <strong>👤</strong>
+                <small>Sendiri</small>
+              </span>
+
+            </label>
+
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackagePeople" value="2">
+
+              <span>
+                <strong>👥</strong>
+                <small>Berdua</small>
+              </span>
+
+            </label>
+
+
+            <label class="snack-package-choice">
+
+              <input type="radio" name="snackPackagePeople" value="4">
+
+              <span>
+                <strong>👨‍👩‍👧‍👦</strong>
+                <small>Rame-rame</small>
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- Tombol generate -->
+        <button type="button" id="snackPackageGenerate" class="btn btn-primary snack-package-generate">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Bikin Paket Ngemilku
+        </button>
+
+      </div>
+
+
+      <!-- =========================================
+         HASIL PAKET
+    ========================================= -->
+      <div id="snackPackageResult" class="snack-package-result" hidden>
+
+        <div class="snack-package-result-header">
+
+          <div>
+
+            <span class="snack-package-result-eyebrow">
+              HASIL REKOMENDASI
+            </span>
+
+            <h3>
+              Paket ngemil kamu sudah jadi!
+            </h3>
+
+          </div>
+
+          <button type="button" id="snackPackageRetry" class="snack-package-retry" aria-label="Buat paket lain">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+
+        </div>
+
+
+        <!-- Daftar isi paket -->
+        <div id="snackPackageItems" class="snack-package-items"></div>
+
+
+        <!-- Ringkasan -->
+        <div class="snack-package-summary">
+
+          <div class="snack-package-total-row">
+
+            <span>
+              Total
+            </span>
+
+            <strong id="snackPackageTotal">
+              Rp0
+            </strong>
+
+          </div>
+
+
+          <div class="snack-package-remaining-row">
+
+            <span>
+              Sisa budget
+            </span>
+
+            <strong id="snackPackageRemaining">
+              Rp0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Action -->
+        <button type="button" id="snackPackageAddAll" class="btn btn-primary snack-package-add-all">
+          <i class="fa-solid fa-cart-plus"></i>
+          Masukkan ke Keranjang
+        </button>
+
+      </div>
+
+
+      <!-- Pesan error / informasi -->
+      <div id="snackPackageMessage" class="snack-package-message" aria-live="polite" hidden></div>
+
+    </section>
+  </main>
+
+  <!-- =========================================
+     DIKA SNACK — RANDOM SNACK RECOMMENDER
+========================================= -->
+
+  <!-- <section class="snack-recommender" id="snackRecommender">
+        <div class="snack-recommender-card">
+            <div class="snack-recommender-content">
+                <div class="snack-recommender-icon">
+                    <i class="fa-solid fa-dice"></i>
+                </div>
+
+                <div class="snack-recommender-text">
+                    <span class="snack-recommender-eyebrow">
+                        REKOMENDASI HARI INI
+                    </span>
+
+                    <h2>Bingung Mau Ngemil Apa?</h2>
+
+                    <p>
+                        Biar kami yang pilihkan jajanan buat kamu. Siapa tahu justru
+                        ketemu camilan favorit baru. 😋
+                    </p>
+
+                    <button type="button" class="btn btn-primary snack-recommender-open" id="snackRecommenderOpen">
+                        <i class="fa-solid fa-dice"></i>
+                        Bingung Mau Ngemil Apa?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+  <!-- =========================================
+     RANDOM SNACK MODAL
+========================================= -->
+
+  <!-- <div class="snack-recommender-modal" id="snackRecommenderModal" aria-hidden="true">
+        <div class="snack-recommender-backdrop" id="snackRecommenderBackdrop"></div>
+
+        <div class="snack-recommender-dialog" role="dialog" aria-modal="true" aria-labelledby="snackRecommenderTitle">
+            
+
+            <button type="button" class="snack-recommender-close" id="snackRecommenderClose"
+                aria-label="Tutup rekomendasi">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <div class="snack-recommender-dialog-head">
+                <div class="snack-recommender-dice">
+                    <i class="fa-solid fa-dice"></i>
+                </div>
+
+                <span class="snack-recommender-eyebrow"> RANDOM SNACK </span>
+
+                <h2 id="snackRecommenderTitle">Saatnya Cari Jajanan!</h2>
+
+                <p>
+                    Biarkan Dika Snack memilihkan satu jajanan secara acak buat kamu.
+                </p>
+            </div>
+
+
+            <div class="snack-recommender-result" id="snackRecommenderResult">
+                <div class="snack-recommender-loading">
+                    <i class="fa-solid fa-dice"></i>
+
+                    <span> Sedang memilih jajanan... </span>
+                </div>
+            </div>
+
+
+            <div class="snack-recommender-actions">
+                <button type="button" class="btn btn-primary" id="snackRecommenderAdd">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Tambah ke Keranjang
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="snackRecommenderAgain">
+                    <i class="fa-solid fa-rotate"></i>
+                    Coba Lagi
+                </button>
+            </div>
+
+
+            <a href="#" class="snack-recommender-detail" id="snackRecommenderDetail">
+                Lihat detail produk
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div> -->
+  <div class="sticky-cta">
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i><span>Keranjang</span><b data-cart-total>Rp0</b></a>
+  </div>
+  <button id="backTop" class="back-top" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+  <footer class="footer">
+    <span>© <span id="currentYear"></span> Dika Snack</span>
+    <span>Semoga camilanmu bikin hari makin seru!</span>
+    <span class="social">
+      <a href="https://wa.me/6285706800428" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a href="https://www.instagram.com/laskarkristus_dika" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+    </span>
+  </footer>
+  <script src="assets/js/riwayat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
